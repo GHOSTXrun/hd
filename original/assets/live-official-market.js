@@ -1,4 +1,4 @@
-import {publicTapeReader} from "./public-solana-tape.js?v=supply1";
+import {publicTapeReader} from "./public-solana-tape.js?v=market2";
 import {officialRows,setOfficialActions,walletActionName} from "./live-candles.js?v=ohlc1";
 import {walletDetails,actionReceipt} from "./inspection.js";
 const api="https://hertzline-market-feed.vercel.app/api/creator";
@@ -8,7 +8,59 @@ function value(id,n,digits){
   el(id+"I").textContent=whole;el(id+"F").textContent=frac?"."+frac:"";
 }
 const actionTypes={buy:4,support:2,step:1,return:3,burn:5};
+
+const compactUsd = new Intl.NumberFormat("en-US", {style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:2});
+const priceUsd = new Intl.NumberFormat("en-US", {style:"currency",currency:"USD",maximumSignificantDigits:5});
+
+function addPublicMarketSummary() {
+  const summary = document.createElement("div");
+  summary.className = "public-market-summary";
+  summary.setAttribute("aria-label", "Public SOL pool data");
+  summary.hidden = true;
+  const fields = [
+    ["Price", "price", priceUsd],
+    ["Pool volume · 24h", "volume", compactUsd],
+    ["Pool liquidity", "liquidity", compactUsd],
+    ["Market cap", "marketCap", compactUsd],
+    ["FDV", "fdv", compactUsd]
+  ].map(([label,key,format]) => {
+    const item = document.createElement("span");
+    item.append(label + " ");
+    const value = document.createElement("strong");
+    item.append(value);
+    summary.append(item);
+    return {item,value,key,format};
+  });
+  const links = [
+    ["SOL pool", "https://www.geckoterminal.com/solana/pools/"],
+    ["Token on Solscan", "https://solscan.io/token/"]
+  ].map(([label,base]) => {
+    const link = document.createElement("a");
+    link.textContent = label;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    summary.append(link);
+    return {link,base};
+  });
+  document.querySelector(".stats").after(summary);
+  return {
+    update(data) {
+      const pool = data?.publicPool;
+      summary.hidden = !pool;
+      if (!pool) return;
+      for (const {item,value,key,format} of fields) {
+        const number = pool[key];
+        item.hidden = !Number.isFinite(number);
+        value.textContent = item.hidden ? "" : format.format(number);
+      }
+      links[0].link.href = links[0].base + encodeURIComponent(pool.address);
+      links[1].link.href = links[1].base + encodeURIComponent(data.mint);
+    },
+    remove() { summary.remove(); }
+  };
+}
 export function start(mint,initial){
+  const marketSummary=addPublicMarketSummary();
   const abort=new AbortController(), timers=new Set();
   let coin,metrics,tape,known=new Map(),ordered=[],usd=null,reset=true;
   const readPublicTape=publicTapeReader(mint,abort.signal);
@@ -210,6 +262,7 @@ export function start(mint,initial){
     if(data.noPool)el("chartMessage").querySelector("strong").textContent="Waiting for a SOL trading pool";
     el("marketStatus").textContent=data.delayed?"Reconnecting":data.source==="gecko"?"GeckoTerminal":"";
     el("marketStatus").hidden=!data.delayed&&data.source!=="gecko";
+    marketSummary.update(data);
     if(data.source==="gecko"&&!metrics){
       const supply=data.coin.totalSupply;
       value("sup",Number.isFinite(supply)?supply/1e6:null,3);
@@ -224,5 +277,5 @@ export function start(mint,initial){
     renderStats();renderRows();
   });
   refresh("official-metrics",6500,data=>{metrics=data;coin=data.coin;renderStats();renderRows();});
-  return ()=>{document.removeEventListener("hertz-receipt",onReceipt);el("walletDetails").hidden=true;abort.abort();clearInterval(clock);checkLabel.replaceWith(pips);showHistory(false);toggle.replaceWith(legendKey);receipt.hidden=true;nextValue.classList.remove("execution-state");nextValue.querySelector(".u").hidden=false;for(const timer of timers)clearTimeout(timer);};
+  return ()=>{marketSummary.remove();document.removeEventListener("hertz-receipt",onReceipt);el("walletDetails").hidden=true;abort.abort();clearInterval(clock);checkLabel.replaceWith(pips);showHistory(false);toggle.replaceWith(legendKey);receipt.hidden=true;nextValue.classList.remove("execution-state");nextValue.querySelector(".u").hidden=false;for(const timer of timers)clearTimeout(timer);};
 }
