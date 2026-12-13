@@ -8,7 +8,7 @@ async function selectMarket(config){
   stop?.();stop=null;
   reference?.setReferenceActive(false);
   if(activeMint){
-    const {start}=await import("./live-official-market.js?v=market2");
+    const {start}=await import("./live-official-market.js?v=burn1");
     if(version===generation){
       stop=start(activeMint,config.snapshot);
 
