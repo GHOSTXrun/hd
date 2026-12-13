@@ -1,0 +1,44 @@
+name: Check public Solana market
+on: push
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Query market data
+        run: |
+          node --input-type=module <<'NODE'
+          const mint = "6nnv2Q6d5P3J4GLS74JW7r3CoA939w2qgMZZSyGCbLox";
+          const sol = "So11111111111111111111111111111111111111112";
+          const api = "https://api.geckoterminal.com/api/v2/networks/solana";
+          async function get(label, url) {
+            const res = await fetch(url, {headers:{Origin:"https://ghostxrun.github.io"},signal:AbortSignal.timeout(15000)});
+            console.log(label, "HTTP", res.status, "CORS", res.headers.get("access-control-allow-origin"));
+            if (!res.ok) return null;
+            return res.json();
+          }
+          const results = await Promise.allSettled([
+            (async () => {
+              const data = await get("Official tape","https://hertzline-market-feed.vercel.app/api/creator?action=official-tape&mint="+mint);
+              if (data) console.log("Official mint matches:",data.mint===mint,"trades:",data.trades?.length);
+            })(),
+            (async () => {
+              const data = await get("DexScreener","https://api.dexscreener.com/token-pairs/v1/solana/"+mint);
+              for (const pair of data || []) console.log("Pair",pair.pairAddress,pair.baseToken?.symbol,pair.quoteToken?.symbol,"24h transactions",JSON.stringify(pair.txns?.h24));
+            })(),
+            (async () => {
+              const data = await get("GeckoTerminal pools",api+"/tokens/"+mint+"/pools?include=base_token%2Cquote_token");
+              if (!data) return;
+              const pool = data.data.find(({relationships:r}) => {
+                const ids = [r.base_token.data.id,r.quote_token.data.id];
+                return ids.includes("solana_"+mint) && ids.includes("solana_"+sol);
+              });
+              console.log("Indexed pools:",data.data.length,"SOL pool:",pool?.attributes.address || "none");
+              if (!pool) return;
+              const trades = await get("GeckoTerminal trades",api+"/pools/"+pool.attributes.address+"/trades");
+              if (trades) console.log("Trades",trades.data.length,"Latest",trades.data[0]?.attributes?.block_timestamp);
+            })()
+          ]);
+          for (const result of results) if(result.status==="rejected") console.log("Request failed",String(result.reason));
+          NODE
