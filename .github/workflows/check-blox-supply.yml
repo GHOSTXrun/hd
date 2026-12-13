@@ -1,0 +1,48 @@
+name: Verify BLOX mint and original supply
+on: push
+permissions: {}
+jobs:
+  supply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Read finalized Solana records
+        run: |
+          node --input-type=module <<'NODE'
+          const mint = "6nnv2Q6d5P3J4GLS74JW7r3CoA939w2qgMZZSyGCbLox";
+          const endpoints = ["https://solana-rpc.publicnode.com","https://api.mainnet-beta.solana.com","https://rpc.ankr.com/solana","https://solana.drpc.org"];
+          async function rpc(url, method, params) {
+            const r = await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params}),signal:AbortSignal.timeout(15000)});
+            if(!r.ok) throw Error(new URL(url).hostname+" "+r.status);
+            const j=await r.json();
+            if(j.error) throw Error(j.error.message);
+            return j.result;
+          }
+          const settled=await Promise.allSettled(endpoints.map(async url=>{
+            const a=await rpc(url,"getAccountInfo",[mint,{encoding:"jsonParsed",commitment:"finalized"}]);
+            console.log("Mint account",new URL(url).hostname,JSON.stringify(a?.value?.data?.parsed?.info));
+            return {url,info:a?.value?.data?.parsed?.info};
+          }));
+          for(const x of settled)if(x.status==="rejected")console.log("RPC error",String(x.reason));
+          for(const result of settled) {
+            if(result.status!=="fulfilled"||!result.value.info)continue;
+            const {url}=result.value;
+            let oldest;
+            try {
+              for(let i=0;i<30;i++){
+                const page=await rpc(url,"getSignaturesForAddress",[mint,{limit:1000,commitment:"finalized",...(oldest&&{before:oldest.signature})}]);
+                console.log("History page",i+1,page.length,page.at(-1)?.slot);
+                if(page.length)oldest=page.at(-1);
+                if(page.length>=1000)continue;
+                if(!oldest)break;
+                const tx=await rpc(url,"getTransaction",[oldest.signature,{encoding:"jsonParsed",commitment:"finalized",maxSupportedTransactionVersion:0}]);
+                const all=[...(tx?.transaction?.message?.instructions||[]),...(tx?.meta?.innerInstructions||[]).flatMap(x=>x.instructions)];
+                for(const {parsed} of all){
+                  if(parsed?.info?.mint===mint)console.log("Genesis instruction",JSON.stringify(parsed));
+                }
+                console.log("Genesis signature",oldest.signature,"slot",oldest.slot,"error",JSON.stringify(tx?.meta?.err));
+                process.exit(0);
+              }
+            }catch(e){console.log("History error",String(e));}
+          }
+          NODE
