@@ -210,6 +210,17 @@ export function start(mint,initial){
     if(data.noPool)el("chartMessage").querySelector("strong").textContent="Waiting for a SOL trading pool";
     el("marketStatus").textContent=data.delayed?"Reconnecting":data.source==="gecko"?"GeckoTerminal":"";
     el("marketStatus").hidden=!data.delayed&&data.source!=="gecko";
+    if(data.source==="gecko"&&!metrics){
+      const supply=data.coin.totalSupply;
+      value("sup",Number.isFinite(supply)?supply/1e6:null,3);
+      el("supS").textContent=Number.isFinite(supply)?data.coin.symbol:"Supply unavailable";
+      el("feeS").textContent="Creator fees unavailable";
+      el("volS").textContent="Operator volume unavailable";
+      el("burnS").textContent="Burn records unavailable";
+      el("nbI").textContent="Unavailable";
+      el("nbF").textContent="";
+      checkLabel.textContent="Executor data unavailable";
+    }
     renderStats();renderRows();
   });
   refresh("official-metrics",6500,data=>{metrics=data;coin=data.coin;renderStats();renderRows();});
