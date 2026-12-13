@@ -54,14 +54,17 @@ jobs:
             const page = await browser.newPage();
             page.on("pageerror", e => console.log("Browser error:",e.message));
             page.on("response", r => {
-              if (r.url().includes("geckoterminal")) console.log("GeckoTerminal browser status:",r.status());
+              if (/geckoterminal|live-official-market|public-solana-tape/.test(r.url())) console.log("Browser request:",r.status(),r.url());
             });
-            await page.goto("https://ghostxrun.github.io/hd/test-zk256.html?v=market2",{waitUntil:"domcontentloaded"});
+            await page.goto("https://ghostxrun.github.io/hd/test-zk256.html?v=cea89ca",{waitUntil:"domcontentloaded"});
             await page.waitForFunction(() => document.querySelector("#officialCA")?.getAttribute("href")?.endsWith("HJND6ac6zxnUy8FzMc4hrvnkbjdzWDFaTepXrZM1pump") &&
               document.querySelector("#cv")?.dataset.chartStyle === "candles" &&
               Number(document.querySelector("#cv")?.dataset.trades) > 0 &&
               document.querySelector(".public-market-summary a")?.href.includes("/solana/pools/") &&
-              [...document.querySelectorAll(".public-market-summary span:not([hidden]) strong")].length >= 3,{},{timeout:95000});
+              [...document.querySelectorAll(".public-market-summary span:not([hidden]) strong")].length >= 3,{},{timeout:24000}).catch(async error => {
+              console.log("DOM state",await page.evaluate(() => ({summary:document.querySelector(".public-market-summary")?.outerHTML,trades:document.querySelector("#cv")?.dataset.trades,chart:document.querySelector("#cv")?.dataset.chartStyle,badge:document.querySelector("#officialCA")?.href})));
+              throw error;
+            });
             console.log("Candlestick trades:",await page.locator("#cv").getAttribute("data-trades"));
             console.log("Public pool summary:",await page.locator(".public-market-summary").innerText());
             console.log("Supply display:",await page.locator("#supI").textContent(),await page.locator("#supF").textContent(),await page.locator("#supS").textContent());
