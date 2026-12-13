@@ -4,7 +4,7 @@ permissions: {}
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 4
     steps:
       - name: Query market data
         run: |
@@ -56,9 +56,10 @@ jobs:
             page.on("response", r => {
               if (r.url().includes("geckoterminal")) console.log("GeckoTerminal browser status:",r.status());
             });
-            await page.goto("https://ghostxrun.github.io/hd/test-blox.html",{waitUntil:"domcontentloaded"});
+            await page.goto("https://ghostxrun.github.io/hd/?v=d37cea9",{waitUntil:"domcontentloaded"});
             await page.waitForFunction(() => document.querySelector("#fhT")?.textContent.includes("BLOX") &&
-              Number(document.querySelector("#cv")?.dataset.trades) > 0,{},{timeout:60000});
+              document.querySelector("#officialCA")?.textContent.includes("BLOX") &&
+              Number(document.querySelector("#cv")?.dataset.trades) > 0,{},{timeout:95000});
             console.log("Chart trades:",await page.locator("#cv").getAttribute("data-trades"));
           } finally { await browser.close(); }
           NODE
