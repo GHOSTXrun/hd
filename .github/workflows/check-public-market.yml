@@ -56,11 +56,14 @@ jobs:
             page.on("response", r => {
               if (r.url().includes("geckoterminal")) console.log("GeckoTerminal browser status:",r.status());
             });
-            await page.goto("https://ghostxrun.github.io/hd/test-zk256.html",{waitUntil:"domcontentloaded"});
+            await page.goto("https://ghostxrun.github.io/hd/test-zk256.html?v=market2",{waitUntil:"domcontentloaded"});
             await page.waitForFunction(() => document.querySelector("#officialCA")?.getAttribute("href")?.endsWith("HJND6ac6zxnUy8FzMc4hrvnkbjdzWDFaTepXrZM1pump") &&
               document.querySelector("#cv")?.dataset.chartStyle === "candles" &&
-              Number(document.querySelector("#cv")?.dataset.trades) > 0,{},{timeout:95000});
+              Number(document.querySelector("#cv")?.dataset.trades) > 0 &&
+              document.querySelector(".public-market-summary a")?.href.includes("/solana/pools/") &&
+              [...document.querySelectorAll(".public-market-summary span:not([hidden]) strong")].length >= 3,{},{timeout:95000});
             console.log("Candlestick trades:",await page.locator("#cv").getAttribute("data-trades"));
+            console.log("Public pool summary:",await page.locator(".public-market-summary").innerText());
             console.log("Supply display:",await page.locator("#supI").textContent(),await page.locator("#supF").textContent(),await page.locator("#supS").textContent());
           } finally { await browser.close(); }
           NODE
