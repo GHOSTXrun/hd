@@ -56,10 +56,12 @@ jobs:
             page.on("response", r => {
               if (r.url().includes("geckoterminal")) console.log("GeckoTerminal browser status:",r.status());
             });
-            await page.goto("https://ghostxrun.github.io/hd/?v=d37cea9",{waitUntil:"domcontentloaded"});
+            await page.goto("https://ghostxrun.github.io/hd/?v=d7acb13",{waitUntil:"domcontentloaded"});
             await page.waitForFunction(() => document.querySelector("#fhT")?.textContent.includes("BLOX") &&
               document.querySelector("#officialCA")?.textContent.includes("BLOX") &&
+              document.querySelector("#supS")?.textContent === "BLOX" &&
               Number(document.querySelector("#cv")?.dataset.trades) > 0,{},{timeout:95000});
             console.log("Chart trades:",await page.locator("#cv").getAttribute("data-trades"));
+            console.log("Supply display:",await page.locator("#supI").textContent(),await page.locator("#supF").textContent(),await page.locator("#supS").textContent());
           } finally { await browser.close(); }
           NODE
