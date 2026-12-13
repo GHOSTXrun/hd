@@ -178,7 +178,9 @@ export function start(mint,initial){
         if(!document.hidden){
           const r=await fetch(api+"?action="+action+"&mint="+mint,{cache:"no-store",signal:AbortSignal.any([abort.signal,AbortSignal.timeout(15000)])});
           if(!r.ok)throw Error();
-          const data=await r.json();if(abort.signal.aborted||data.mint!==mint)return;
+          const data=await r.json();
+          if(abort.signal.aborted)return;
+          if(data?.mint!==mint||(action==="official-tape"&&!Array.isArray(data.trades)))throw Error("Market response does not match the requested mint");
           accept(data);if(action==="official-metrics")walletDetails(metrics,true);
         }
       }catch{
