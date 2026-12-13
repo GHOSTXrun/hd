@@ -12,7 +12,7 @@ async function selectMarket(config){
   stop?.();stop=null;
   reference?.setReferenceActive(false);
   if(activeMint){
-    const {start}=await import("./official-market.js?v=execution2");
+    const {start}=await import("./live-official-market.js");
     if(version===generation){
       stop=start(activeMint,config.snapshot);
       setPending(false);
