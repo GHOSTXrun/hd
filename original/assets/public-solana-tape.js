@@ -1,0 +1,56 @@
+const api = "https://api.geckoterminal.com/api/v2/networks/solana";
+const sol = "So11111111111111111111111111111111111111112";
+
+export function normalizeTrades(rows, mint) {
+  return rows.flatMap(({id, attributes: trade}) => {
+    const buy = trade.from_token_address === sol && trade.to_token_address === mint;
+    const sell = trade.from_token_address === mint && trade.to_token_address === sol;
+    if (!buy && !sell) return [];
+    const amount = Number(buy ? trade.to_token_amount : trade.from_token_amount);
+    const size = Number(buy ? trade.from_token_amount : trade.to_token_amount);
+    const time = Date.parse(trade.block_timestamp);
+    if (!id || !trade.tx_hash || ![amount,size,time].every(Number.isFinite) || amount <= 0 || size <= 0) return [];
+    return [{key:"gecko/"+id, hash:trade.tx_hash, wallet:trade.tx_from_address,
+      buy, amount, sol:size, price:size/amount, time}];
+  });
+}
+
+export function publicTapeReader(mint, signal) {
+  const tokenId = "solana_" + mint, solId = "solana_" + sol;
+  let pool, token, latest, nextRead = 0, nextDiscovery = 0;
+
+  async function read(path) {
+    const response = await fetch(api + path, {signal:AbortSignal.any([signal,AbortSignal.timeout(10000)])});
+    if (!response.ok) throw Error("GeckoTerminal returned " + response.status);
+    return response.json();
+  }
+
+  return async () => {
+    if (Date.now() < nextRead) {
+      if (!latest) throw Error("Waiting to retry public market data");
+      return latest;
+    }
+    nextRead = Date.now() + 20000;
+    try {
+      if (!pool || Date.now() >= nextDiscovery) {
+        const list = await read("/tokens/" + mint + "/pools?include=base_token%2Cquote_token");
+        pool = list.data.find(({relationships:r}) => {
+          const base = r.base_token.data.id, quote = r.quote_token.data.id;
+          return (base === tokenId && quote === solId) || (base === solId && quote === tokenId);
+        });
+        token = list.included?.find(item => item.id === tokenId)?.attributes;
+        nextDiscovery = Date.now() + 120000;
+      }
+      const coin = {mint, symbol:token?.symbol || "HERTZLINE"};
+      if (!pool) return latest = {mint,coin,trades:[],source:"gecko",noPool:true};
+      const {attributes, relationships} = pool;
+      const solSide = relationships.base_token.data.id === solId ? "base" : "quote";
+      const usd = Number(attributes[solSide + "_token_price_usd"]) || null;
+      const trades = await read("/pools/" + attributes.address + "/trades");
+      return latest = {mint,coin,usd,trades:normalizeTrades(trades.data,mint),source:"gecko"};
+    } catch (error) {
+      if (!latest || signal.aborted) throw error;
+      return latest = {...latest,delayed:true};
+    }
+  };
+}
