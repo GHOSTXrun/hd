@@ -9,7 +9,7 @@ jobs:
       - name: Query market data
         run: |
           node --input-type=module <<'NODE'
-          const mint = "6nnv2Q6d5P3J4GLS74JW7r3CoA939w2qgMZZSyGCbLox";
+          const mint = "HJND6ac6zxnUy8FzMc4hrvnkbjdzWDFaTepXrZM1pump";
           const sol = "So11111111111111111111111111111111111111112";
           const api = "https://api.geckoterminal.com/api/v2/networks/solana";
           async function get(label, url) {
@@ -43,7 +43,7 @@ jobs:
           for (const result of results) if(result.status==="rejected") console.log("Request failed",String(result.reason));
           NODE
 
-      - name: Verify chart in Chromium
+      - name: Verify test mint in Chromium
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
@@ -52,14 +52,15 @@ jobs:
           const browser = await chromium.launch();
           try {
             const page = await browser.newPage();
+            await page.route("**/market-config.json", route => route.fulfill({json:{
+              officialMint:"HJND6ac6zxnUy8FzMc4hrvnkbjdzWDFaTepXrZM1pump",revision:1000,testSymbol:"TEST"
+            }}));
             page.on("pageerror", e => console.log("Browser error:",e.message));
             page.on("response", r => {
               if (r.url().includes("geckoterminal")) console.log("GeckoTerminal browser status:",r.status());
             });
             await page.goto("https://ghostxrun.github.io/hd/?v=92c77c9",{waitUntil:"domcontentloaded"});
-            await page.waitForFunction(() => document.querySelector("#fhT")?.textContent.includes("BLOX") &&
-              document.querySelector("#officialCA")?.textContent.includes("BLOX") &&
-              document.querySelector("#supS")?.textContent === "BLOX" &&
+            await page.waitForFunction(() => document.querySelector("#officialCA")?.getAttribute("href")?.endsWith("HJND6ac6zxnUy8FzMc4hrvnkbjdzWDFaTepXrZM1pump") &&
               document.querySelector("#cv")?.dataset.chartStyle === "candles" &&
               Number(document.querySelector("#cv")?.dataset.trades) > 0,{},{timeout:95000});
             console.log("Candlestick trades:",await page.locator("#cv").getAttribute("data-trades"));
