@@ -1,4 +1,4 @@
-import {publicTapeReader} from "./public-solana-tape.js?v=market2";
+import {publicTapeReader} from "./public-solana-tape.js?v=burn1";
 import {officialRows,setOfficialActions,walletActionName} from "./live-candles.js?v=ohlc1";
 import {walletDetails,actionReceipt} from "./inspection.js";
 const api="https://hertzline-market-feed.vercel.app/api/creator";
@@ -269,7 +269,20 @@ export function start(mint,initial){
       el("supS").textContent=Number.isFinite(supply)?data.coin.symbol:"Supply unavailable";
       el("feeS").textContent="Creator fees unavailable";
       el("volS").textContent="Operator volume unavailable";
-      el("burnS").textContent="Burn records unavailable";
+      const burn=data.coin.burn;
+      value("burn",burn?.percent,4);
+      const burnNote=el("burnS");
+      if(burn){
+        const issuance=document.createElement("a");
+        issuance.href="https://solscan.io/tx/"+burn.signature;
+        issuance.target="_blank";
+        issuance.rel="noopener noreferrer";
+        issuance.title="Verified fixed issuance transaction";
+        issuance.textContent=Math.floor(burn.amount).toLocaleString("en-US")+" "+data.coin.symbol;
+        burnNote.replaceChildren(issuance);
+      }else{
+        burnNote.textContent="Burn records unavailable";
+      }
       el("nbI").textContent="Unavailable";
       el("nbF").textContent="";
       checkLabel.textContent="Executor data unavailable";
