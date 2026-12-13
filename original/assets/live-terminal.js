@@ -8,13 +8,13 @@ async function selectMarket(config){
   stop?.();stop=null;
   reference?.setReferenceActive(false);
   if(activeMint){
-    const {start}=await import("./live-official-market.js?v=supply1");
+    const {start}=await import("./live-official-market.js?v=ohlc1");
     if(version===generation){
       stop=start(activeMint,config.snapshot);
 
     }
   }else{
-    reference=await import("./beat-market.js?v=execution2");
+    reference=await import("./live-beat-market.js?v=ohlc1");
     if(version===generation)reference.setReferenceActive(true);
   }
 }
