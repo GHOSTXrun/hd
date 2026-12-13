@@ -1,0 +1,29 @@
+.coin-terminal .tf {z-index:2;}
+.coin-terminal .chart-empty {pointer-events:none;}
+.coin-terminal .feed .fl {overflow:auto;}
+.coin-terminal .fh {justify-content:space-between;}
+.coin-terminal .coin-links,.coin-terminal .coin-links a,.coin-terminal .legend button {display:inline-flex;align-items:center;gap:8px;}
+.coin-terminal .coin-links {gap:18px;}
+.coin-terminal .legend button[aria-pressed="true"] {color:var(--fg);text-decoration:underline;text-underline-offset:4px;}
+.coin-terminal .r {grid-template-columns:65px minmax(70px,1fr) 80px 35px;}
+.coin-terminal .r:hover {color:var(--fg);}
+.coin-terminal .r .w {overflow:hidden;}
+.coin-terminal .empty-feed {max-width:32ch;}
+.coin-terminal .chart {isolation:isolate;}
+.coin-terminal .chart #cv {touch-action:pan-y;}
+.coin-terminal .tf button:focus-visible,.coin-terminal a:focus-visible,.coin-terminal button:focus-visible {outline:1px solid var(--fg);outline-offset:2px;}
+@media(max-width:680px){.coin-terminal .main{grid-template-rows:minmax(290px,48vh) minmax(135px,23vh);}.coin-terminal .foot{flex-wrap:wrap;gap:10px;padding-block:12px;}.coin-terminal .stats{gap:12px 22px;}.coin-terminal .stat .s{font-size:11px;}.coin-terminal .beat{margin-left:0;}}
+
+.coin-terminal .foot {height:auto;min-height:40px;flex-wrap:wrap;overflow:visible;padding-block:6px;}
+.coin-terminal #markerLegend {display:flex;flex-wrap:wrap;align-items:center;gap:6px 15px;}
+.coin-terminal #markerLegend button {gap:5px;font-size:12px;}
+.operation-icon {width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;flex:none;}
+.operation-icon.burn {color:var(--burn);}
+#coinMarkers {position:absolute;inset:0;pointer-events:none;}
+.coin-pin {position:absolute;display:inline-flex;align-items:center;justify-content:center;gap:2px;min-width:20px;height:20px;transform:translate(-50%,-50%);border:1px solid #555a63;border-radius:4px;background:var(--bg);color:var(--fg);pointer-events:auto;font:10px var(--mono);}
+#markerInfo {position:fixed;z-index:4;bottom:52px;left:var(--pad);max-width:min(380px,calc(100vw - 36px));max-height:30vh;overflow:auto;border:1px solid var(--hair);border-radius:4px;background:var(--bg);color:var(--fg);padding:8px 12px;font:12px/1.5 var(--mono);}
+#markerInfo a {display:block;text-decoration:underline;}
+@media(max-width:680px){#markerInfo {bottom:95px;}}
+
+body.coin-terminal.embedded-market{grid-template-rows:auto minmax(0,1fr) auto;}
+.embedded-market>header,.embedded-market>#veil{display:none;}
