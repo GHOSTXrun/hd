@@ -9,7 +9,7 @@ jobs:
       - name: Query market data
         run: |
           node --input-type=module <<'NODE'
-          const mint = "HJND6ac6zxnUy8FzMc4hrvnkbjdzWDFaTepXrZM1pump";
+          const mint = "6nnv2Q6d5P3J4GLS74JW7r3CoA939w2qgMZZSyGCbLox";
           const sol = "So11111111111111111111111111111111111111112";
           const api = "https://api.geckoterminal.com/api/v2/networks/solana";
           async function get(label, url) {
@@ -56,16 +56,18 @@ jobs:
             page.on("response", r => {
               if (/geckoterminal|live-official-market|public-solana-tape/.test(r.url())) console.log("Browser request:",r.status(),r.url());
             });
-            await page.goto("https://ghostxrun.github.io/hd/test-zk256.html?v=cea89ca",{waitUntil:"domcontentloaded"});
-            await page.waitForFunction(() => document.querySelector("#officialCA")?.getAttribute("href")?.endsWith("HJND6ac6zxnUy8FzMc4hrvnkbjdzWDFaTepXrZM1pump") &&
+            await page.goto("https://ghostxrun.github.io/hd/?v=e65a371",{waitUntil:"domcontentloaded"});
+            await page.waitForFunction(() => document.querySelector("#officialCA")?.getAttribute("href")?.endsWith("6nnv2Q6d5P3J4GLS74JW7r3CoA939w2qgMZZSyGCbLox") &&
               document.querySelector("#cv")?.dataset.chartStyle === "candles" &&
               Number(document.querySelector("#cv")?.dataset.trades) > 0 &&
-              document.querySelector(".public-market-summary a")?.href.includes("/solana/pools/") &&
+              document.querySelector("#burnS a")?.href.includes("4agyS5Xzh57") &&
+              Number(document.querySelector("#burnI")?.textContent) > 0 &&
               [...document.querySelectorAll(".public-market-summary span:not([hidden]) strong")].length >= 3,{},{timeout:24000}).catch(async error => {
               console.log("DOM state",await page.evaluate(() => ({summary:document.querySelector(".public-market-summary")?.outerHTML,trades:document.querySelector("#cv")?.dataset.trades,chart:document.querySelector("#cv")?.dataset.chartStyle,badge:document.querySelector("#officialCA")?.href})));
               throw error;
             });
             console.log("Candlestick trades:",await page.locator("#cv").getAttribute("data-trades"));
+            console.log("Verified burn:",await page.locator("#burnI").textContent(),await page.locator("#burnF").textContent(),await page.locator("#burnS").textContent());
             console.log("Public pool summary:",await page.locator(".public-market-summary").innerText());
             console.log("Supply display:",await page.locator("#supI").textContent(),await page.locator("#supF").textContent(),await page.locator("#supS").textContent());
           } finally { await browser.close(); }
