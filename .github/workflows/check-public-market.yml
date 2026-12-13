@@ -42,3 +42,23 @@ jobs:
           ]);
           for (const result of results) if(result.status==="rejected") console.log("Request failed",String(result.reason));
           NODE
+
+      - name: Verify chart in Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          node --input-type=module <<'NODE'
+          import {chromium} from "playwright";
+          const browser = await chromium.launch();
+          try {
+            const page = await browser.newPage();
+            page.on("pageerror", e => console.log("Browser error:",e.message));
+            page.on("response", r => {
+              if (r.url().includes("geckoterminal")) console.log("GeckoTerminal browser status:",r.status());
+            });
+            await page.goto("https://ghostxrun.github.io/hd/test-blox.html",{waitUntil:"domcontentloaded"});
+            await page.waitForFunction(() => document.querySelector("#fhT")?.textContent.includes("BLOX") &&
+              Number(document.querySelector("#cv")?.dataset.trades) > 0,{},{timeout:60000});
+            console.log("Chart trades:",await page.locator("#cv").getAttribute("data-trades"));
+          } finally { await browser.close(); }
+          NODE
