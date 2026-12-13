@@ -15,6 +15,12 @@ export function normalizeTrades(rows, mint) {
   });
 }
 
+function usdField(value) {
+  if (value == null || value === "") return null;
+  const number = Number(value);
+  return Number.isFinite(number) && number >= 0 ? number : null;
+}
+
 function totalSupply(token) {
   if (token?.normalized_total_supply != null && token.normalized_total_supply !== "") {
     const supply = Number(token.normalized_total_supply);
@@ -64,8 +70,17 @@ export function publicTapeReader(mint, signal) {
       const {attributes, relationships} = pool;
       const solSide = relationships.base_token.data.id === solId ? "base" : "quote";
       const usd = Number(attributes[solSide + "_token_price_usd"]) || null;
+      const tokenSide = solSide === "base" ? "quote" : "base";
+      const publicPool = {
+        address: attributes.address,
+        price: usdField(attributes[tokenSide + "_token_price_usd"]),
+        volume: usdField(attributes.volume_usd?.h24),
+        liquidity: usdField(attributes.reserve_in_usd),
+        marketCap: usdField(attributes.market_cap_usd),
+        fdv: usdField(attributes.fdv_usd)
+      };
       const trades = await read("/pools/" + attributes.address + "/trades");
-      return latest = {mint,coin,usd,trades:normalizeTrades(trades.data,mint),source:"gecko"};
+      return latest = {mint,coin,usd,publicPool,trades:normalizeTrades(trades.data,mint),source:"gecko"};
     } catch (error) {
       if (!latest || signal.aborted) throw error;
       return latest = {...latest,delayed:true};
