@@ -15,6 +15,22 @@ export function normalizeTrades(rows, mint) {
   });
 }
 
+
+// Verified on Solana: the issuance transaction minted the full supply and revoked mint authority.
+const fixedIssuance = {
+  "6nnv2Q6d5P3J4GLS74JW7r3CoA939w2qgMZZSyGCbLox": {
+    tokens: 1000000000,
+    signature: "4agyS5Xzh57C5Kp8iuczrritsyzJ4mcmD8jNe6tMRFopcdWHnL8ZuDhpEAzdWKQJeRZwLuKbvGMMbYazeYdpqxqx"
+  }
+};
+
+function verifiedBurn(mint, supply) {
+  const issuance = Object.hasOwn(fixedIssuance, mint) ? fixedIssuance[mint] : null;
+  if (!issuance || !Number.isFinite(supply) || supply < 0 || supply > issuance.tokens) return null;
+  const amount = issuance.tokens - supply;
+  return {amount, percent: amount / issuance.tokens * 100, signature: issuance.signature};
+}
+
 function usdField(value) {
   if (value == null || value === "") return null;
   const number = Number(value);
@@ -65,7 +81,9 @@ export function publicTapeReader(mint, signal) {
         }
         nextDiscovery = Date.now() + 120000;
       }
-      const coin = {mint, symbol:token?.symbol || "HERTZLINE", totalSupply:totalSupply(token)};
+      const supply = totalSupply(token);
+      const coin = {mint, symbol:token?.symbol || "HERTZLINE", totalSupply:supply,
+        burn:verifiedBurn(mint, supply)};
       if (!pool) return latest = {mint,coin,trades:[],source:"gecko",noPool:true};
       const {attributes, relationships} = pool;
       const solSide = relationships.base_token.data.id === solId ? "base" : "quote";
