@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docs &middot; Hertzline</title><meta name="description" content="User guide and protocol reference for launching, registering and tracking SOL-paired tokens with Hertzline.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" type="image/png" href="../original/assets/hertzline.png"><link rel="apple-touch-icon" href="../original/assets/hertzline.png">
+<link rel="preload" as="font" href="../original/assets/fonts/geist.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="../original/assets/fonts/geist-mono.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../original/assets/use.css"><link rel="stylesheet" href="../original/assets/shared.css">
+<style>
+  .docs-index {display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 0;}
+  .docs-index a,.docs-body a {color:var(--fg);text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:4px;}
+  .docs-index a:hover,.docs-body a:hover {text-decoration-color:currentColor;}
+  .docs-body {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .docs-body section {scroll-margin-top:18px;line-height:1.55;}
+  .docs-body h2 {margin-bottom:16px;}
+  .docs-body ol {padding-left:1.4em;}
+  .docs-body li {padding-left:.2em;margin:.6em 0;}
+  .docs-body dt {margin-top:14px;font-weight:600;}
+  .docs-body dd {margin:3px 0 0;}
+  .docs-body table {width:100%;border-collapse:collapse;font:inherit;}
+  .docs-body th,.docs-body td {padding:8px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--hair);}
+  .docs-body th:first-child {padding-right:16px;}
+  .docs-body thead {color:var(--muted);}
+  @media(max-width:860px){.docs-body {grid-template-columns:minmax(0,1fr);}}
+</style>
+<script defer src="../original/assets/navigation.js"></script>
+</head><body>
+<div id="veil" aria-hidden="true">
+  <svg width="54" height="27" viewBox="0 0 794 401" focusable="false">
+<path style="--k:12" d="M12,88 6,92 4,97 4,154 6,159 12,163 16,163 20,161 24,155 24,97 22,92 15,88Z"/>
+    <path style="--k:11" d="M47,88 44,89 39,96 39,196 45,203 52,203 58,197 59,109 58,94 50,88Z"/>
+    <path style="--k:10" d="M81,88 74,94 74,231 79,236 87,236 93,229 93,96 92,93 85,88Z"/>
+    <path style="--k:9" d="M114,89 108,96 108,262 110,266 115,269 120,269 127,263 127,95 121,89Z"/>
+    <path style="--k:8" d="M148,92 142,101 142,282 143,286 149,291 155,291 162,283 162,99 156,92Z"/>
+    <path style="--k:7" d="M184,180 180,182 177,187 177,301 179,305 185,308 189,308 196,302 196,186 190,180Z M183,95 177,101 177,160 182,166 186,167 187,167 194,164 196,160 196,101 191,95Z"/>
+    <path style="--k:6" d="M217,214 211,220 211,314 218,320 222,320 225,319 230,312 230,221 224,214Z M217,100 211,105 211,194 213,198 219,201 222,201 230,194 230,107 224,100Z"/>
+    <path style="--k:5" d="M251,105 246,109 244,114 244,224 246,230 252,234 256,234 263,229 264,225 264,113 257,105Z M251,247 246,251 244,256 244,319 246,325 253,329 255,329 260,327 264,320 264,255 262,250 257,247Z"/>
+    <path style="--k:4" d="M286,112 283,113 278,120 278,257 280,262 285,265 290,265 297,259 297,118 289,112Z M285,278 280,281 278,286 278,327 285,335 290,335 297,329 297,284 291,278Z"/>
+    <path style="--k:3" d="M319,309 312,315 312,330 318,337 325,337 331,330 331,316 329,312 324,309Z M319,119 316,120 312,126 312,290 317,296 325,296 331,289 331,126 328,121 323,119Z"/>
+    <path style="--k:2" d="M352,125 348,127 345,134 345,336 347,342 351,345 359,345 364,340 365,334 365,134 364,130 358,125Z"/>
+    <path style="--k:1" d="M386,128 382,130 379,135 379,363 381,367 386,370 392,370 398,364 398,134 392,128Z"/>
+    <path style="--k:0" d="M419,128 413,133 412,156 412,302 413,313 419,318 425,318 431,313 432,309 432,136 425,128Z M420,329 413,335 412,380 414,385 421,389 423,389 429,385 431,380 431,337 430,334 423,329Z"/>
+    <path style="--k:1" d="M452,125 446,132 446,300 447,303 454,308 457,308 463,305 465,301 465,131 460,125Z M452,329 447,331 444,336 444,391 450,397 455,397 460,394 462,389 462,337 460,332 455,329Z"/>
+    <path style="--k:2" d="M486,118 480,124 480,287 486,293 492,293 498,288 499,284 499,127 497,121 492,118Z M481,347 475,354 475,390 481,397 487,397 493,391 493,353 487,347Z"/>
+    <path style="--k:3" d="M519,109 513,115 513,268 515,272 520,275 524,275 527,274 532,267 532,117 526,109Z M530,3 523,9 523,69 529,75 534,75 538,73 541,68 541,10 539,6 533,3Z"/>
+    <path style="--k:4" d="M553,101 549,103 546,108 546,246 554,253 557,253 560,252 565,245 565,108 562,103 558,101Z M558,28 555,29 550,36 550,86 556,93 562,93 568,88 569,42 567,32 560,28Z"/>
+    <path style="--k:5" d="M587,51 582,53 579,58 579,221 585,227 590,227 597,221 597,58 594,53 589,51Z"/>
+    <path style="--k:6" d="M616,65 611,71 611,197 616,203 620,204 621,204 629,197 629,71 624,65Z"/>
+    <path style="--k:7" d="M651,51 646,53 643,58 643,180 645,184 650,187 654,187 661,181 661,58 658,53 653,51Z"/>
+    <path style="--k:8" d="M683,41 675,48 675,166 680,172 684,173 685,173 693,166 693,48 685,41Z"/>
+    <path style="--k:9" d="M712,34 707,40 707,146 713,152 720,152 725,147 725,40 720,34Z"/>
+    <path style="--k:10" d="M746,23 739,29 739,116 746,122 750,122 757,116 757,31 756,28 749,23Z"/>
+    <path style="--k:11" d="M778,3 775,4 770,11 770,75 772,80 777,83 782,83 787,80 789,75 789,11 787,7 781,3Z"/>
+  </svg>
+</div>
+<header class="top">
+  <a class="brand" href="../" aria-label="Hertzline home"><svg id="mark" width="40" height="20" viewBox="0 0 794 401" fill="white" aria-hidden="true" focusable="false">
+<path style="--k:12" d="M12,88 6,92 4,97 4,154 6,159 12,163 16,163 20,161 24,155 24,97 22,92 15,88Z"/>
+    <path style="--k:11" d="M47,88 44,89 39,96 39,196 45,203 52,203 58,197 59,109 58,94 50,88Z"/>
+    <path style="--k:10" d="M81,88 74,94 74,231 79,236 87,236 93,229 93,96 92,93 85,88Z"/>
+    <path style="--k:9" d="M114,89 108,96 108,262 110,266 115,269 120,269 127,263 127,95 121,89Z"/>
+    <path style="--k:8" d="M148,92 142,101 142,282 143,286 149,291 155,291 162,283 162,99 156,92Z"/>
+    <path style="--k:7" d="M184,180 180,182 177,187 177,301 179,305 185,308 189,308 196,302 196,186 190,180Z M183,95 177,101 177,160 182,166 186,167 187,167 194,164 196,160 196,101 191,95Z"/>
+    <path style="--k:6" d="M217,214 211,220 211,314 218,320 222,320 225,319 230,312 230,221 224,214Z M217,100 211,105 211,194 213,198 219,201 222,201 230,194 230,107 224,100Z"/>
+    <path style="--k:5" d="M251,105 246,109 244,114 244,224 246,230 252,234 256,234 263,229 264,225 264,113 257,105Z M251,247 246,251 244,256 244,319 246,325 253,329 255,329 260,327 264,320 264,255 262,250 257,247Z"/>
+    <path style="--k:4" d="M286,112 283,113 278,120 278,257 280,262 285,265 290,265 297,259 297,118 289,112Z M285,278 280,281 278,286 278,327 285,335 290,335 297,329 297,284 291,278Z"/>
+    <path style="--k:3" d="M319,309 312,315 312,330 318,337 325,337 331,330 331,316 329,312 324,309Z M319,119 316,120 312,126 312,290 317,296 325,296 331,289 331,126 328,121 323,119Z"/>
+    <path style="--k:2" d="M352,125 348,127 345,134 345,336 347,342 351,345 359,345 364,340 365,334 365,134 364,130 358,125Z"/>
+    <path style="--k:1" d="M386,128 382,130 379,135 379,363 381,367 386,370 392,370 398,364 398,134 392,128Z"/>
+    <path style="--k:0" d="M419,128 413,133 412,156 412,302 413,313 419,318 425,318 431,313 432,309 432,136 425,128Z M420,329 413,335 412,380 414,385 421,389 423,389 429,385 431,380 431,337 430,334 423,329Z"/>
+    <path style="--k:1" d="M452,125 446,132 446,300 447,303 454,308 457,308 463,305 465,301 465,131 460,125Z M452,329 447,331 444,336 444,391 450,397 455,397 460,394 462,389 462,337 460,332 455,329Z"/>
+    <path style="--k:2" d="M486,118 480,124 480,287 486,293 492,293 498,288 499,284 499,127 497,121 492,118Z M481,347 475,354 475,390 481,397 487,397 493,391 493,353 487,347Z"/>
+    <path style="--k:3" d="M519,109 513,115 513,268 515,272 520,275 524,275 527,274 532,267 532,117 526,109Z M530,3 523,9 523,69 529,75 534,75 538,73 541,68 541,10 539,6 533,3Z"/>
+    <path style="--k:4" d="M553,101 549,103 546,108 546,246 554,253 557,253 560,252 565,245 565,108 562,103 558,101Z M558,28 555,29 550,36 550,86 556,93 562,93 568,88 569,42 567,32 560,28Z"/>
+    <path style="--k:5" d="M587,51 582,53 579,58 579,221 585,227 590,227 597,221 597,58 594,53 589,51Z"/>
+    <path style="--k:6" d="M616,65 611,71 611,197 616,203 620,204 621,204 629,197 629,71 624,65Z"/>
+    <path style="--k:7" d="M651,51 646,53 643,58 643,180 645,184 650,187 654,187 661,181 661,58 658,53 653,51Z"/>
+    <path style="--k:8" d="M683,41 675,48 675,166 680,172 684,173 685,173 693,166 693,48 685,41Z"/>
+    <path style="--k:9" d="M712,34 707,40 707,146 713,152 720,152 725,147 725,40 720,34Z"/>
+    <path style="--k:10" d="M746,23 739,29 739,116 746,122 750,122 757,116 757,31 756,28 749,23Z"/>
+    <path style="--k:11" d="M778,3 775,4 770,11 770,75 772,80 777,83 782,83 787,80 789,75 789,11 787,7 781,3Z"/>
+  </svg><span>Hertzline</span></a>
+  <nav aria-label="Main">
+    <a href="../create/">Create</a>
+    <a href="../coins/">Coins</a>
+    <a href="../devnot/">Devnot</a>
+    <a aria-current="page" href="../docs/">Docs</a>
+  </nav>
+  <div class="brand-links">
+    <a id="officialCA" class="ca" target="_blank" rel="noopener noreferrer" aria-label="HERTZLINE mint to be announced"><b>$HERTZLINE</b> TBA</a>
+    <a class="x-link" href="https://x.com/hertzlinechart" target="_blank" rel="noopener noreferrer" aria-label="Hertzline on X (@hertzlinechart)" title="@hertzlinechart"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.487 3.24H4.3l13.311 17.403Z"/></svg></a>
+  </div>
+</header>
+<script type="module" src="../original/assets/official-ca.js?v=launchmask1"></script>
+
+<main class="use">
+  <header class="hero">
+    <h1>Hertzline docs</h1>
+    <p class="sub">Hertzline uses creator fees from SOL-paired pump.fun tokens to fund project liquidity and a shared HERTZLINE buyback reserve. Choose the launch path that matches your project.</p>
+    <div class="docs-index" role="navigation" aria-label="On this page">
+      <a href="#launch">Launch a token</a><a href="#register">Register a token</a>
+      <a href="#fees">Fees and wallets</a><a href="#actions">Official wallet rules</a>
+      <a href="#markets">Read the market</a><a href="#status">Check a transaction</a>
+    </div>
+  </header>
+  <div class="ways docs-body">
+    <section class="way" id="launch">
+      <h2>Launch a new token</h2>
+      <p>Use a Solana mainnet wallet that can sign messages and transactions. Keep enough SOL for network fees, account creation and any first buy.</p>
+      <ol>
+        <li>Open <strong>Launch through Hertzline</strong> on Create. Add a name, a ticker of 1&ndash;10 letters or digits, and a PNG, JPG, GIF or WebP image up to 4 MB. Description and social links are optional.</li>
+        <li>Choose <strong>none</strong> to launch without buying, or enter a first buy of up to 50 SOL. Check the amount and the permanent 80/20 creator-fee split in the preview.</li>
+        <li>Select <strong>Connect wallet</strong>. Sign the message approving the token details, then review and sign the mainnet creation transaction. This transaction launches the token on pump.fun and locks its fee recipients.</li>
+        <li>Wait for confirmation. Use <strong>View on Hertzline</strong> to open the project or <strong>View coin on pump.fun</strong> to open its market.</li>
+      </ol>
+      <p><a href="../create/#lf">Open the launch form</a></p>
+    </section>
+    <section class="way" id="register">
+      <h2>Register a pump.fun token</h2>
+      <p>Use this path for a SOL-paired token you launch on pump.fun yourself. You need control of its creator-fee settings so you can set the required recipient.</p>
+      <ol>
+        <li>In <strong>Launch yourself</strong>, select <strong>Get a wallet</strong>. Copy the dedicated fee address assigned to this project.</li>
+        <li>On pump.fun, set that address to receive <strong>100% of creator fees</strong>. Check every character before permanently locking the split. Each project needs its own address.</li>
+        <li>Return to the same project on Create, enter the token's mint address and select <strong>Check fee lock</strong>. Hertzline checks the mint, recipient, percentage and permanent lock on-chain.</li>
+      </ol>
+      <p>The 100% setting routes fees to one collection wallet. Hertzline then splits the funds it receives, 80% to project liquidity and 20% to the shared reserve. A fee split already locked to a different recipient is ineligible for this path.</p>
+      <p><a href="../create/#getProjectWallet">Get a project wallet</a></p>
+    </section>
+    <section class="way" id="fees">
+      <h2>Where the fees go</h2>
+      <dl>
+        <dt>Project liquidity &middot; 80%</dt>
+        <dd>Fees can accumulate while a token trades on its bonding curve. A liquidity deposit requires at least 0.02 SOL in the liquidity budget and a graduated, supported SOL-paired PumpSwap pool. The executor buys tokens and deposits both assets in one transaction. The operator-controlled project wallet holds the resulting liquidity-provider (LP) tokens.</dd>
+        <dt>HERTZLINE buyback reserve &middot; 20%</dt>
+        <dd>The shared reserve collects SOL across projects. Once the official HERTZLINE mint and its market are verified, an eligible reserve purchase buys and burns HERTZLINE in the same transaction. A reserve balance shows SOL available for future execution.</dd>
+        <dt>Official market-making wallet</dt>
+        <dd>The MM wallet shown on the homepage manages the official token's trading inventory. Creators registering their own tokens must use the dedicated fee address generated on Create.</dd>
+      </dl>
+      <p><a href="../create/#reserveState">Check the buyback reserve</a></p>
+    </section>
+    <section class="way" id="actions">
+      <h2>Official wallet rules</h2>
+      <p>The executor is scheduled to check the official HERTZLINE market every 15 seconds. An in-progress scan or pending transaction can delay the next action. For swaps, the executor reads up to 75 seconds of finalized activity in the canonical HERTZLINE/SOL PumpSwap pool. Direct and routed swaps count when the pool transfers and the external signers' token change agree. Purchases and sales offset each other. Ordinary Buy and Support detect net selling from 0.001% of the starting SOL reserve. Step and Return require net buying of at least 1%. Unverified changes break the observation window. The oldest contributing swap must be less than 90 seconds old, and both vault balances must still match at submission. Known project signers, previously used signals and ambiguous transactions are excluded. Inventory share is the SOL value of the wallet's tracked tokens divided by that value plus available trading SOL.</p>
+      <table aria-label="Official wallet actions">
+        <thead><tr><th scope="col">Action</th><th scope="col">When it can execute</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Buy</th><td>After an external sale drains SOL, buy toward 45% inventory if below target. A new Buy sets aside 100% of the acquired tokens for later burns.</td></tr>
+          <tr><th scope="row">Support</th><td>After a qualifying external sale, with an existing position below 15%, buy toward 45% and burn 100% of the acquired tokens in the same transaction.</td></tr>
+          <tr><th scope="row">Step</th><td>After a qualifying external net buy, sell surplus inventory toward the 45% Buy target. Step applies above 45% through 75% and requires at least 0.005 SOL of sellable excess.</td></tr>
+          <tr><th scope="row">Return</th><td>After a qualifying external buy, sell toward 50% when inventory exceeds 75%. The proceeds of either sale return to the MM wallet.</td></tr>
+          <tr><th scope="row">Burn</th><td>Tokens set aside from buys become eligible for burning once their estimated value reaches 0.0001 SOL.</td></tr>
+        </tbody>
+      </table>
+      <p>The wallet keeps 0.02 SOL for costs. Ordinary orders can cover at most 10% of the external reserve change. With a 0.005 SOL minimum order, an ordinary purchase therefore needs at least 0.05 SOL of verified net selling as well as room in the inventory target and pool depth. A Buy or Support can spend up to 5 SOL. Step and Return can sell up to 0.01 SOL per swap. Buy sizing conservatively assumes 50% retention when setting the SOL budget. The burn uses the quantity actually acquired. Ordinary orders stay within 0.25% of measured SOL depth. All swaps have a 0.005 SOL minimum and 0.5% slippage tolerance. Official MM buys, sells and inventory burns have no daily turnover or transaction-count limit. Settled sales return SOL to the wallet. The executor uses the wallet's full available SOL balance for inventory decisions. For example, a wallet with 2.95 SOL and tokens worth 0.093 SOL has 2.93 SOL available after the fee reserve. Its inventory share is about 3.08%. Project operations and reserve buybacks share a separate rolling 0.12 SOL allowance and still require fewer than 12 project and reserve receipts in the preceding 24 hours. A scan can finish without a trade.</p>
+      <p>The HERTZLINE wallet can place one purchase with a 0.9 SOL budget when verified external net sales remove at least 1% of the starting SOL reserve within the 75-second observation window, the pool has at least 18 SOL of remaining depth, and the wallet starts below 45% inventory. For this purchase only, the projected share after the allocated burn may reach 99%. Before broadcast, the executor checks it against the simulated closing pool price and wallet balance after fees, excluding the 0.02 SOL fee reserve. The first finalized Buy or Support with a budget of at least 0.9 SOL uses this opportunity. The actual fill may cost less. Ordinary sizing applies on other signals.</p>
+    </section>
+    <section class="way" id="receipts"><h2>Read an execution receipt</h2>
+      <p>Open Wallet details on the homepage to inspect available trading SOL, the inventory target, and the last market decision. Select a chart marker to compare the signing wallet's token balances before and after its finalized transaction. A Support receipt includes its immediate burn. Regular Buy allocations are matched to later inventory burns in purchase order. The executor can settle an outstanding allocation even if buying stops. Each historical purchase keeps the allocation recorded in its receipt.</p>
+      <p>Open Project funds from Coins to inspect indexed distributions, confirmed SOL deposits and reserve transfers. The liquidity wallet balance is a current snapshot. The receipt totals cover tracked executor settlements. A pending receipt remains marked as indexing until its finalized transaction can be decoded.</p>
+      <p>On Create, review the estimated wallet debit and fee recipients before opening your wallet's transaction prompt. Reconnect the original wallet and select My launches to find prepared and registered site launches across browsers.</p>
+    </section>
+    <section class="way" id="markets">
+      <h2>Read a project's market</h2>
+      <p>Search Coins by mint address to find the exact token, even when projects share a name or ticker. Select its card to open the area chart and recent trades.</p>
+      <dl>
+        <dt>Implied cap and token supply</dt><dd>The chart values the current supply at the observed market price, in SOL. The on-chain snapshot time tells you when the balance and supply were last observed.</dd>
+        <dt>24h volume and buys / sells</dt><dd>Volume is reported in USD. The two counts show buy and sell transactions in the past 24 hours. A zero is a reported value. A dash means the data source did not supply a value.</dd>
+        <dt>Project wallet and venue</dt><dd>Project wallet shows SOL held at the displayed project address. Venue identifies the bonding curve, migration or PumpSwap stage. To verify an actual liquidity deposit, open its execution receipt.</dd>
+      </dl>
+      <p><a href="../coins/">Find a project in Coins</a></p>
+    </section>
+    <section class="way" id="status">
+      <h2>Check a transaction</h2>
+      <dl>
+        <dt>My launch is pending</dt><dd>Keep the same browser, wallet, token details and image. Retry with those details so Create can check the original mint. If your wallet shows a submitted transaction, inspect its signature before starting another launch.</dd>
+        <dt>My fee lock is waiting</dt><dd>Compare the mint and assigned project address with the on-chain fee settings. For self-launches, verify the recipient has 100% and the split is locked, then select <strong>Check fee lock</strong> again.</dd>
+        <dt>Fees arrived but no liquidity was added</dt><dd>Check the market stage, liquidity budget and latest mainnet scan on Create. A project can be waiting for graduation, fees, network funding or confirmation. A delayed scan shows the time of the last recorded check.</dd>
+        <dt>How do I verify execution?</dt><dd>On Create, open a finalized receipt. For a deposit, match the mint and pool and check the LP tokens credited to the project wallet. For a burn, inspect the burn instruction and its token amount.</dd>
+      </dl>
+      <p><a href="../create/#executionState">View the latest scan and receipts</a></p>
+    </section>
+  </div>
+  <div class="foot"><a href="../create/">Create</a> <a href="../coins/">Coins</a> <a href="../devnot/">Devnot</a></div>
+</main>
+</body></html>

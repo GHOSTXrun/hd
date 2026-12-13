@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Devnot &middot; Hertzline</title><meta name="description" content="Why we built Hertzline as an independent upgrade to Heartbeat, what its trades taught us, and how we are putting creator fees to work.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" type="image/png" href="../original/assets/hertzline.png"><link rel="apple-touch-icon" href="../original/assets/hertzline.png">
+<link rel="preload" as="font" href="../original/assets/fonts/geist.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="../original/assets/fonts/geist-mono.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../original/assets/use.css"><link rel="stylesheet" href="../original/assets/shared.css">
+<style>
+  .comparison {grid-column:1 / -1;}
+  .comparison h2 {margin:0 0 18px;}
+  .comparison table {width:100%;border-collapse:collapse;table-layout:fixed;font:inherit;line-height:1.5;}
+  .comparison th,.comparison td {text-align:left;vertical-align:top;padding:14px 12px;border-top:1px solid var(--hair);overflow-wrap:break-word;}
+  .comparison th:first-child,.comparison td:first-child {padding-left:0;width:42%;}
+  .comparison th:last-child,.comparison td:last-child {padding-right:0;}
+  .comparison th {color:var(--muted);font:500 13px var(--mono);}
+  .comparison td strong {display:block;margin-bottom:3px;}
+  @media(max-width:560px){.comparison th,.comparison td {padding:10px 6px;}.comparison table {font-size:14px;}}
+</style>
+<script defer src="../original/assets/navigation.js"></script>
+</head><body>
+<div id="veil" aria-hidden="true">
+  <svg width="54" height="27" viewBox="0 0 794 401" focusable="false">
+<path style="--k:12" d="M12,88 6,92 4,97 4,154 6,159 12,163 16,163 20,161 24,155 24,97 22,92 15,88Z"/>
+    <path style="--k:11" d="M47,88 44,89 39,96 39,196 45,203 52,203 58,197 59,109 58,94 50,88Z"/>
+    <path style="--k:10" d="M81,88 74,94 74,231 79,236 87,236 93,229 93,96 92,93 85,88Z"/>
+    <path style="--k:9" d="M114,89 108,96 108,262 110,266 115,269 120,269 127,263 127,95 121,89Z"/>
+    <path style="--k:8" d="M148,92 142,101 142,282 143,286 149,291 155,291 162,283 162,99 156,92Z"/>
+    <path style="--k:7" d="M184,180 180,182 177,187 177,301 179,305 185,308 189,308 196,302 196,186 190,180Z M183,95 177,101 177,160 182,166 186,167 187,167 194,164 196,160 196,101 191,95Z"/>
+    <path style="--k:6" d="M217,214 211,220 211,314 218,320 222,320 225,319 230,312 230,221 224,214Z M217,100 211,105 211,194 213,198 219,201 222,201 230,194 230,107 224,100Z"/>
+    <path style="--k:5" d="M251,105 246,109 244,114 244,224 246,230 252,234 256,234 263,229 264,225 264,113 257,105Z M251,247 246,251 244,256 244,319 246,325 253,329 255,329 260,327 264,320 264,255 262,250 257,247Z"/>
+    <path style="--k:4" d="M286,112 283,113 278,120 278,257 280,262 285,265 290,265 297,259 297,118 289,112Z M285,278 280,281 278,286 278,327 285,335 290,335 297,329 297,284 291,278Z"/>
+    <path style="--k:3" d="M319,309 312,315 312,330 318,337 325,337 331,330 331,316 329,312 324,309Z M319,119 316,120 312,126 312,290 317,296 325,296 331,289 331,126 328,121 323,119Z"/>
+    <path style="--k:2" d="M352,125 348,127 345,134 345,336 347,342 351,345 359,345 364,340 365,334 365,134 364,130 358,125Z"/>
+    <path style="--k:1" d="M386,128 382,130 379,135 379,363 381,367 386,370 392,370 398,364 398,134 392,128Z"/>
+    <path style="--k:0" d="M419,128 413,133 412,156 412,302 413,313 419,318 425,318 431,313 432,309 432,136 425,128Z M420,329 413,335 412,380 414,385 421,389 423,389 429,385 431,380 431,337 430,334 423,329Z"/>
+    <path style="--k:1" d="M452,125 446,132 446,300 447,303 454,308 457,308 463,305 465,301 465,131 460,125Z M452,329 447,331 444,336 444,391 450,397 455,397 460,394 462,389 462,337 460,332 455,329Z"/>
+    <path style="--k:2" d="M486,118 480,124 480,287 486,293 492,293 498,288 499,284 499,127 497,121 492,118Z M481,347 475,354 475,390 481,397 487,397 493,391 493,353 487,347Z"/>
+    <path style="--k:3" d="M519,109 513,115 513,268 515,272 520,275 524,275 527,274 532,267 532,117 526,109Z M530,3 523,9 523,69 529,75 534,75 538,73 541,68 541,10 539,6 533,3Z"/>
+    <path style="--k:4" d="M553,101 549,103 546,108 546,246 554,253 557,253 560,252 565,245 565,108 562,103 558,101Z M558,28 555,29 550,36 550,86 556,93 562,93 568,88 569,42 567,32 560,28Z"/>
+    <path style="--k:5" d="M587,51 582,53 579,58 579,221 585,227 590,227 597,221 597,58 594,53 589,51Z"/>
+    <path style="--k:6" d="M616,65 611,71 611,197 616,203 620,204 621,204 629,197 629,71 624,65Z"/>
+    <path style="--k:7" d="M651,51 646,53 643,58 643,180 645,184 650,187 654,187 661,181 661,58 658,53 653,51Z"/>
+    <path style="--k:8" d="M683,41 675,48 675,166 680,172 684,173 685,173 693,166 693,48 685,41Z"/>
+    <path style="--k:9" d="M712,34 707,40 707,146 713,152 720,152 725,147 725,40 720,34Z"/>
+    <path style="--k:10" d="M746,23 739,29 739,116 746,122 750,122 757,116 757,31 756,28 749,23Z"/>
+    <path style="--k:11" d="M778,3 775,4 770,11 770,75 772,80 777,83 782,83 787,80 789,75 789,11 787,7 781,3Z"/>
+  </svg>
+</div>
+<header class="top">
+  <a class="brand" href="../" aria-label="Hertzline home"><svg id="mark" width="40" height="20" viewBox="0 0 794 401" fill="white" aria-hidden="true" focusable="false">
+<path style="--k:12" d="M12,88 6,92 4,97 4,154 6,159 12,163 16,163 20,161 24,155 24,97 22,92 15,88Z"/>
+    <path style="--k:11" d="M47,88 44,89 39,96 39,196 45,203 52,203 58,197 59,109 58,94 50,88Z"/>
+    <path style="--k:10" d="M81,88 74,94 74,231 79,236 87,236 93,229 93,96 92,93 85,88Z"/>
+    <path style="--k:9" d="M114,89 108,96 108,262 110,266 115,269 120,269 127,263 127,95 121,89Z"/>
+    <path style="--k:8" d="M148,92 142,101 142,282 143,286 149,291 155,291 162,283 162,99 156,92Z"/>
+    <path style="--k:7" d="M184,180 180,182 177,187 177,301 179,305 185,308 189,308 196,302 196,186 190,180Z M183,95 177,101 177,160 182,166 186,167 187,167 194,164 196,160 196,101 191,95Z"/>
+    <path style="--k:6" d="M217,214 211,220 211,314 218,320 222,320 225,319 230,312 230,221 224,214Z M217,100 211,105 211,194 213,198 219,201 222,201 230,194 230,107 224,100Z"/>
+    <path style="--k:5" d="M251,105 246,109 244,114 244,224 246,230 252,234 256,234 263,229 264,225 264,113 257,105Z M251,247 246,251 244,256 244,319 246,325 253,329 255,329 260,327 264,320 264,255 262,250 257,247Z"/>
+    <path style="--k:4" d="M286,112 283,113 278,120 278,257 280,262 285,265 290,265 297,259 297,118 289,112Z M285,278 280,281 278,286 278,327 285,335 290,335 297,329 297,284 291,278Z"/>
+    <path style="--k:3" d="M319,309 312,315 312,330 318,337 325,337 331,330 331,316 329,312 324,309Z M319,119 316,120 312,126 312,290 317,296 325,296 331,289 331,126 328,121 323,119Z"/>
+    <path style="--k:2" d="M352,125 348,127 345,134 345,336 347,342 351,345 359,345 364,340 365,334 365,134 364,130 358,125Z"/>
+    <path style="--k:1" d="M386,128 382,130 379,135 379,363 381,367 386,370 392,370 398,364 398,134 392,128Z"/>
+    <path style="--k:0" d="M419,128 413,133 412,156 412,302 413,313 419,318 425,318 431,313 432,309 432,136 425,128Z M420,329 413,335 412,380 414,385 421,389 423,389 429,385 431,380 431,337 430,334 423,329Z"/>
+    <path style="--k:1" d="M452,125 446,132 446,300 447,303 454,308 457,308 463,305 465,301 465,131 460,125Z M452,329 447,331 444,336 444,391 450,397 455,397 460,394 462,389 462,337 460,332 455,329Z"/>
+    <path style="--k:2" d="M486,118 480,124 480,287 486,293 492,293 498,288 499,284 499,127 497,121 492,118Z M481,347 475,354 475,390 481,397 487,397 493,391 493,353 487,347Z"/>
+    <path style="--k:3" d="M519,109 513,115 513,268 515,272 520,275 524,275 527,274 532,267 532,117 526,109Z M530,3 523,9 523,69 529,75 534,75 538,73 541,68 541,10 539,6 533,3Z"/>
+    <path style="--k:4" d="M553,101 549,103 546,108 546,246 554,253 557,253 560,252 565,245 565,108 562,103 558,101Z M558,28 555,29 550,36 550,86 556,93 562,93 568,88 569,42 567,32 560,28Z"/>
+    <path style="--k:5" d="M587,51 582,53 579,58 579,221 585,227 590,227 597,221 597,58 594,53 589,51Z"/>
+    <path style="--k:6" d="M616,65 611,71 611,197 616,203 620,204 621,204 629,197 629,71 624,65Z"/>
+    <path style="--k:7" d="M651,51 646,53 643,58 643,180 645,184 650,187 654,187 661,181 661,58 658,53 653,51Z"/>
+    <path style="--k:8" d="M683,41 675,48 675,166 680,172 684,173 685,173 693,166 693,48 685,41Z"/>
+    <path style="--k:9" d="M712,34 707,40 707,146 713,152 720,152 725,147 725,40 720,34Z"/>
+    <path style="--k:10" d="M746,23 739,29 739,116 746,122 750,122 757,116 757,31 756,28 749,23Z"/>
+    <path style="--k:11" d="M778,3 775,4 770,11 770,75 772,80 777,83 782,83 787,80 789,75 789,11 787,7 781,3Z"/>
+  </svg><span>Hertzline</span></a>
+  <nav aria-label="Main">
+    <a href="../create/">Create</a>
+    <a href="../coins/">Coins</a>
+    <a aria-current="page" href="../devnot/">Devnot</a>
+    <a href="../docs/">Docs</a>
+  </nav>
+  <div class="brand-links">
+    <a id="officialCA" class="ca" target="_blank" rel="noopener noreferrer" aria-label="HERTZLINE mint to be announced"><b>$HERTZLINE</b> TBA</a>
+    <a class="x-link" href="https://x.com/hertzlinechart" target="_blank" rel="noopener noreferrer" aria-label="Hertzline on X (@hertzlinechart)" title="@hertzlinechart"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.487 3.24H4.3l13.311 17.403Z"/></svg></a>
+  </div>
+</header>
+<script type="module" src="../original/assets/official-ca.js?v=launchmask1"></script>
+
+<main class="use">
+  <div class="hero">
+    <h1>Devnot</h1>
+    <p class="sub">We built Hertzline as an independent upgrade to Heartbeat. It started with a question we kept coming back to while watching $BEAT trade. After the creator fees have been spent and the chart goes quiet, what does the next trader get?</p>
+  </div>
+  <article class="ways" aria-label="Developer note on Heartbeat and Hertzline">
+    <section class="way comparison">
+      <h2 id="comparison-title">Where Heartbeat left us with questions</h2>
+      <table aria-labelledby="comparison-title">
+        <thead><tr><th scope="col">Heartbeat limitation</th><th scope="col">How Hertzline addresses it</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Volume tells you little about exit liquidity.</strong> A wallet can buy and sell back. Both legs count toward volume.</td>
+            <td>Launches created on Hertzline route 80% of creator fees to the project's liquidity wallet and 20% to the HERTZLINE buyback reserve. After graduation, a funded wallet can deposit into its SOL-paired PumpSwap pool. The deposit signature and the LP tokens show what actually reached the pool.</td>
+          </tr>
+          <tr>
+            <td><strong>A one-second cadence says little about trade size.</strong> The same SOL order can have a much larger price impact in a shallow market.</td>
+            <td>Our official wallet sizes swaps against its inventory gap. Ordinary Buy and Support detect verified net selling from 0.001% of the starting SOL reserve. Ordinary swaps stay within 0.25% of measured SOL depth. One purchase with a 0.9 SOL budget can respond to verified external net selling of at least 1% of the starting SOL reserve within 75 seconds if at least 18 SOL of depth remains and the wallet starts below 45% inventory. The one-time purchase allows up to 99% projected inventory after the allocated burn. The executor rechecks that limit using the simulated closing price and remaining cash before broadcast. Purchases have a 5 SOL ceiling and allocate 100% of newly acquired tokens to burning. Buy earmarks the tokens for later burns, and Support burns them at settlement. Sales have a 0.01 SOL ceiling. If the resulting order falls below 0.005 SOL, the wallet skips it.</td>
+          </tr>
+          <tr>
+            <td><strong>Two sell labels, one on-chain direction.</strong> A sale labeled Step and a sale labeled Return both send tokens to a pool. Their receipts alone leave the trigger ambiguous.</td>
+            <td>We publish the trigger. Buy and Step now share a 45% inventory target. When external net buying qualifies, Step can sell excess inventory if it covers the 0.005 SOL minimum. A sale starting above 75% is a Return and reduces inventory toward 50%. Hertzline records the action and mint in a transaction memo so readers can check the label against the signed swap.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="way">
+      <div class="wh"><span class="n" aria-hidden="true">1</span><h2>Reading the trades behind the beat</h2></div>
+      <p>Heartbeat gave each coin a dedicated wallet and used creator fees to keep it trading. You could watch the wallet work, one beat at a time. We liked that enough to open the transactions behind the labels.</p>
+      <p>We started with a chart label, followed its transaction signature and fetched the finalized transaction with Solana's <code>getTransaction</code>. To attribute a trade, we checked the signer, the mint and the pool. We then read the swap and its inner token transfers. A wallet's net SOL change can also include creator-fee distributions and network fees, so using that change as the swap amount would mix several cash flows.</p>
+      <p>Take the <strong>Support</strong> mark at slot <code>480631200</code>. The transaction includes fee distribution, a PumpSwap buy and an SPL Token <code>BurnChecked</code> instruction. The buy delivered 210,108.426472 BEAT. The burn names the same mint and specifies 3,291,656,705 base units. At six decimals that is 3,291.656705 BEAT, or about <strong>1.57% of this purchase</strong>. One receipt establishes that ratio for one trade. Estimating a persistent burn rule would take repeated observations across different wallet balances.</p>
+      <p class="note"><a href="https://solscan.io/tx/nkNrHnpb8yXndrnAyqcGUh79LJ2zo8ycqw5T3iJrmPgiLx5wZQKD3QdezpUMWE4xo4zQ5CosrTSqLqJpj1gij6e">Inspect the buy and burn in one signature</a></p>
+      <p><strong>Step</strong> sold 699.417728 BEAT in our sample. The <strong>Return</strong> example sold 557,371.535558 MM on a different mint, from a different signer. Both show tokens entering the pool and wrapped SOL coming out. Comparing the two sale sizes cannot establish a common inventory threshold. To test that hypothesis, we would need the same wallet's inventory and spendable SOL immediately before a series of labeled sales.</p>
+      <p class="note"><a href="https://solscan.io/tx/61jqpNoamFBVxo7Ed6LeHQQAQnwmGy7WtEJ5puRh3eyQ1kc4m56wcmdXZ4LvCDjQWRmtYKa2GYZ3v6KUmJHGdT7n">Step receipt</a> &middot; <a href="https://solscan.io/tx/4uNkUkC1UJK1iFLecvKaHJFZHEhbbNGTWE1rVoJkK16yLKRPHwm57pwzaCFBsscWd4V5ZzsEfFog8pjf8guEW572">Return receipt</a> &middot; <a href="https://hrtbt.fun/use">Heartbeat's original design</a></p>
+    </section>
+    <section class="way">
+      <div class="wh"><span class="n" aria-hidden="true">2</span><h2>What we changed in Hertzline</h2></div>
+      <p>For our own wallet we wanted a decision we could reproduce from a snapshot. We value its tracked token inventory in SOL at the current reserve ratio, then divide that value by inventory value plus available SOL. The cash calculation leaves 0.02 SOL for costs. This inventory share is the input to the Step and Return rules above.</p>
+      <p>For a project creator, a different question matters. Fees can reach the liquidity wallet while the token is still on its bonding curve. At that point the SOL is waiting. After graduation the executor can buy tokens and deposit both sides in one transaction. We count the deposit once it finalizes, and the project wallet receives the LP tokens.</p>
+      <p>The first thing we want to measure is what a deposit buys a holder. We'd like to show the quote for the same size sale immediately before and after a deposit, alongside its receipt. That comparison is still ahead of us. Today you can inspect finalized execution receipts on Create and read the wallet limits in Docs.</p>
+      <p class="note"><a href="../create/#executionState">View execution receipts</a> &middot; <a href="../docs/">Read the wallet rules</a></p>
+    </section>
+    <section class="way">
+      <h2>What changed after the mainnet review</h2>
+      <p>We found that the official wallet's trades counted toward the daily transaction allowance for project settlements. We separated the count and added a breakdown for distributions, splits, liquidity and reserve operations. Signed status updates now distinguish a scan in progress from a swap waiting for confirmation.</p>
+      <p>Wallet details on the homepage shows the inventory share and the last decision. A chart receipt shows the tokens exchanged and burned in the same transaction. On Coins, Project funds shows what reached the liquidity wallet, the pool and the reserve. Each indexed settlement links to its finalized Solana transaction.</p>
+      <p><a href="../docs/#receipts">How to read the receipts</a></p>
+    </section>
+  </article>
+  <div class="foot"><time datetime="2026-12-13">Updated December 13, 2026</time> <a href="../create/">Create</a> <a href="../devnot/">Devnot</a> <a href="../docs/">Docs</a></div>
+</main>
+
+</body></html>
