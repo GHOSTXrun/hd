@@ -15,6 +15,16 @@ export function normalizeTrades(rows, mint) {
   });
 }
 
+function totalSupply(token) {
+  if (token?.normalized_total_supply != null && token.normalized_total_supply !== "") {
+    const supply = Number(token.normalized_total_supply);
+    if (Number.isFinite(supply) && supply >= 0) return supply;
+  }
+  if (token?.total_supply == null || token.total_supply === "" || !Number.isInteger(token.decimals) || token.decimals < 0) return null;
+  const supply = Number(token.total_supply) / 10 ** token.decimals;
+  return Number.isFinite(supply) && supply >= 0 ? supply : null;
+}
+
 export function publicTapeReader(mint, signal) {
   const tokenId = "solana_" + mint, solId = "solana_" + sol;
   let pool, token, latest, nextRead = 0, nextDiscovery = 0;
@@ -39,9 +49,17 @@ export function publicTapeReader(mint, signal) {
           return (base === tokenId && quote === solId) || (base === solId && quote === tokenId);
         });
         token = list.included?.find(item => item.id === tokenId)?.attributes;
+        if (pool && totalSupply(token) === null) {
+          try {
+            const details = await read("/tokens/" + mint);
+            if (details.data?.id === tokenId) token = {...token,...details.data.attributes};
+          } catch (error) {
+            if (signal.aborted) throw error;
+          }
+        }
         nextDiscovery = Date.now() + 120000;
       }
-      const coin = {mint, symbol:token?.symbol || "HERTZLINE"};
+      const coin = {mint, symbol:token?.symbol || "HERTZLINE", totalSupply:totalSupply(token)};
       if (!pool) return latest = {mint,coin,trades:[],source:"gecko",noPool:true};
       const {attributes, relationships} = pool;
       const solSide = relationships.base_token.data.id === solId ? "base" : "quote";
