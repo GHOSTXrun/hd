@@ -1,60 +1,167 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hertzline · 离线目录</title>
-<link rel="icon" href="original/assets/hertzline.png">
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC/USD 实时行情</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0a0b0d;color:#f3f5f6;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
-main{max-width:1020px;margin:auto;padding:44px 40px}header,.between,.row,.project,.project>a,footer{display:flex;align-items:center}
-header{gap:10px;border-bottom:1px solid #282c32;padding-bottom:26px;font-size:19px;letter-spacing:-.5px}
-header time{margin-left:auto;font:12px ui-monospace,monospace;color:#a0a9b6;letter-spacing:0}
-h1{font-weight:600;letter-spacing:-1px;font-size:clamp(30px,4vw,40px);line-height:1.3;margin:0 0 12px}
-a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid #85e8c7;outline-offset:3px}
-.between{justify-content:space-between;gap:18px;margin:38px 0 36px}
-p{margin:0;color:#aeb4bd;font-size:14px}
-.enter{display:inline-flex;align-items:center;gap:22px;padding:11px 18px;border-radius:7px;background:#a6efdb;font-size:14px;color:#0e1917;font-weight:600;white-space:nowrap}
-.enter:hover{background:#c0f8e9}
-.cols{display:grid;grid-template-columns:1.08fr 1fr;column-gap:60px;row-gap:30px}
-h2{margin:0;border-bottom:1px solid #394049;padding:0 0 11px;font-size:14px;color:#acb5c2;font-weight:500}
-.row,.project{height:53px;border-bottom:1px solid #23272d;gap:13px}
-.row:hover,.project a:hover,footer a:hover{color:#a6efdb}
-.row:hover{background:#12171a}.no{color:#75818e;font:12px monospace;width:23px}
-small{display:block;color:#949fad;font:12px/1.5 ui-monospace,monospace}
-.row small{margin-left:auto}.row i{color:#84cdb8;font-style:normal}
-.project{height:66px;justify-content:space-between}.project>a{gap:14px;min-width:0}.project img{width:35px;height:35px;background:#252930;border-radius:50%;object-fit:cover}
-.funds{color:#96dcc6;font-size:13px;white-space:nowrap}.note{font-size:13px;line-height:1.85;margin:20px 0 0;color:#9ba7b6}
-footer{margin-top:36px;padding-top:19px;border-top:1px solid #272c34;align-items:baseline;gap:22px;flex-wrap:wrap;font-size:13px;color:#b7c3ce}
-footer span{margin-right:auto;color:#818d9e}
-@media(max-width:760px){main{padding:25px 20px}.cols{grid-template-columns:1fr}.between{align-items:flex-start;flex-direction:column;margin:26px 0 32px}header time{font-size:10px}header{font-size:16px;flex-wrap:wrap}footer{gap:15px}footer span{width:100%}header svg{width:29px}}
-</style></head><body><main>
-<header><svg id="mark" width="40" height="20" viewBox="0 0 794 401" fill="white" aria-hidden="true" focusable="false">
-<path style="--k:12" d="M12,88 6,92 4,97 4,154 6,159 12,163 16,163 20,161 24,155 24,97 22,92 15,88Z"/>
-    <path style="--k:11" d="M47,88 44,89 39,96 39,196 45,203 52,203 58,197 59,109 58,94 50,88Z"/>
-    <path style="--k:10" d="M81,88 74,94 74,231 79,236 87,236 93,229 93,96 92,93 85,88Z"/>
-    <path style="--k:9" d="M114,89 108,96 108,262 110,266 115,269 120,269 127,263 127,95 121,89Z"/>
-    <path style="--k:8" d="M148,92 142,101 142,282 143,286 149,291 155,291 162,283 162,99 156,92Z"/>
-    <path style="--k:7" d="M184,180 180,182 177,187 177,301 179,305 185,308 189,308 196,302 196,186 190,180Z M183,95 177,101 177,160 182,166 186,167 187,167 194,164 196,160 196,101 191,95Z"/>
-    <path style="--k:6" d="M217,214 211,220 211,314 218,320 222,320 225,319 230,312 230,221 224,214Z M217,100 211,105 211,194 213,198 219,201 222,201 230,194 230,107 224,100Z"/>
-    <path style="--k:5" d="M251,105 246,109 244,114 244,224 246,230 252,234 256,234 263,229 264,225 264,113 257,105Z M251,247 246,251 244,256 244,319 246,325 253,329 255,329 260,327 264,320 264,255 262,250 257,247Z"/>
-    <path style="--k:4" d="M286,112 283,113 278,120 278,257 280,262 285,265 290,265 297,259 297,118 289,112Z M285,278 280,281 278,286 278,327 285,335 290,335 297,329 297,284 291,278Z"/>
-    <path style="--k:3" d="M319,309 312,315 312,330 318,337 325,337 331,330 331,316 329,312 324,309Z M319,119 316,120 312,126 312,290 317,296 325,296 331,289 331,126 328,121 323,119Z"/>
-    <path style="--k:2" d="M352,125 348,127 345,134 345,336 347,342 351,345 359,345 364,340 365,334 365,134 364,130 358,125Z"/>
-    <path style="--k:1" d="M386,128 382,130 379,135 379,363 381,367 386,370 392,370 398,364 398,134 392,128Z"/>
-    <path style="--k:0" d="M419,128 413,133 412,156 412,302 413,313 419,318 425,318 431,313 432,309 432,136 425,128Z M420,329 413,335 412,380 414,385 421,389 423,389 429,385 431,380 431,337 430,334 423,329Z"/>
-    <path style="--k:1" d="M452,125 446,132 446,300 447,303 454,308 457,308 463,305 465,301 465,131 460,125Z M452,329 447,331 444,336 444,391 450,397 455,397 460,394 462,389 462,337 460,332 455,329Z"/>
-    <path style="--k:2" d="M486,118 480,124 480,287 486,293 492,293 498,288 499,284 499,127 497,121 492,118Z M481,347 475,354 475,390 481,397 487,397 493,391 493,353 487,347Z"/>
-    <path style="--k:3" d="M519,109 513,115 513,268 515,272 520,275 524,275 527,274 532,267 532,117 526,109Z M530,3 523,9 523,69 529,75 534,75 538,73 541,68 541,10 539,6 533,3Z"/>
-    <path style="--k:4" d="M553,101 549,103 546,108 546,246 554,253 557,253 560,252 565,245 565,108 562,103 558,101Z M558,28 555,29 550,36 550,86 556,93 562,93 568,88 569,42 567,32 560,28Z"/>
-    <path style="--k:5" d="M587,51 582,53 579,58 579,221 585,227 590,227 597,221 597,58 594,53 589,51Z"/>
-    <path style="--k:6" d="M616,65 611,71 611,197 616,203 620,204 621,204 629,197 629,71 624,65Z"/>
-    <path style="--k:7" d="M651,51 646,53 643,58 643,180 645,184 650,187 654,187 661,181 661,58 658,53 653,51Z"/>
-    <path style="--k:8" d="M683,41 675,48 675,166 680,172 684,173 685,173 693,166 693,48 685,41Z"/>
-    <path style="--k:9" d="M712,34 707,40 707,146 713,152 720,152 725,147 725,40 720,34Z"/>
-    <path style="--k:10" d="M746,23 739,29 739,116 746,122 750,122 757,116 757,31 756,28 749,23Z"/>
-    <path style="--k:11" d="M778,3 775,4 770,11 770,75 772,80 777,83 782,83 787,80 789,75 789,11 787,7 781,3Z"/>
-  </svg><strong>Hertzline</strong><time>2026.12.13 &nbsp; 10:13–10:17 &nbsp; UTC+8</time></header>
-<div class="between"><div><h1>离线页面目录</h1><p>行情与记录均为采集时的快照。页面顶部的「离线目录」可返回这里。</p></div><a class="enter" href="preview/index.html">打开首页 <b>→</b></a></div>
-<div class="cols"><section><h2>站内页面</h2><a class="row" href="preview/index.html"><span class="no">01</span><span>首页行情</span><small>Hertzline</small><i>→</i></a><a class="row" href="preview/create.html"><span class="no">02</span><span>创建项目</span><small>Create</small><i>→</i></a><a class="row" href="preview/coins.html"><span class="no">03</span><span>项目列表</span><small>Coins</small><i>→</i></a><a class="row" href="preview/devnot.html"><span class="no">04</span><span>开发笔记</span><small>Devnot</small><i>→</i></a><a class="row" href="preview/docs.html"><span class="no">05</span><span>使用文档</span><small>Docs</small><i>→</i></a><a class="row" href="preview/index.html?view=chart-preview"><span class="no">06</span><span>历史图表回放</span><small>BEAT / SOL</small><i>→</i></a><a class="row" href="preview/c.html?mint=BdUyeYPWcSBSu2ikqtn8MmaNBNjWEbe6mjnUw5FGpump&amp;official=1"><span class="no">07</span><span>官方行情详情</span><small>HERTZLINE</small><i>→</i></a></section>
-<section><h2>项目详情与资金记录</h2><div class="project"><a href="preview/c.html?mint=5rQHo4MU4G68rw1VXh9SCJcnEP73aRFYimNA5Z4ZWKs3"><img alt="" src="snapshots/images/BEENS.jpg"><span>beens<small>BEENS</small></span></a><a class="funds" href="preview/c.html?mint=5rQHo4MU4G68rw1VXh9SCJcnEP73aRFYimNA5Z4ZWKs3#funds">资金记录 ↗</a></div><div class="project"><a href="preview/c.html?mint=2cuvWBVvGAkfqr5aKj6PHLxTNAoCtyghUnzwjDzB8TZ4"><img alt="" src="snapshots/images/HCAT.jpg"><span>Hertzline Cat<small>HCAT</small></span></a><a class="funds" href="preview/c.html?mint=2cuvWBVvGAkfqr5aKj6PHLxTNAoCtyghUnzwjDzB8TZ4#funds">资金记录 ↗</a></div><div class="project"><a href="preview/c.html?mint=FcM24PjJc6FR4z7gQbU2bQ35TbvX4wkyi2NKxNj7L6CN"><img alt="" src="snapshots/images/PSW.png"><span>Pocket Shortwave<small>PSW</small></span></a><a class="funds" href="preview/c.html?mint=FcM24PjJc6FR4z7gQbU2bQ35TbvX4wkyi2NKxNj7L6CN#funds">资金记录 ↗</a></div><div class="project"><a href="preview/c.html?mint=ELaBaMa6HrG95hhS1RMCuy1UntXmq6q9GDsUkWicf1iX"><img alt="" src="snapshots/images/COVE.png"><span>Paper Cove<small>COVE</small></span></a><a class="funds" href="preview/c.html?mint=ELaBaMa6HrG95hhS1RMCuy1UntXmq6q9GDsUkWicf1iX#funds">资金记录 ↗</a></div>
-<p class="note">创建页可预览本地表单，钱包连接、签名及交易已停用。页面中的 X、Solscan、pump.fun 等外部链接需联网访问。</p></section></div>
-<footer><span>hertzline.xyz &nbsp; / &nbsp; 公开前端存档</span><a href="README.txt">使用说明</a><a download href="pages.csv">页面清单 ↓</a><a download href="files.csv">文件清单 ↓</a><a href="manifest.json">JSON 索引</a></footer>
-</main></body></html>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;background:#11131e;color:#f3f1ff}
+*{box-sizing:border-box} main{max-width:1080px;margin:auto;padding:28px clamp(16px,5vw,50px)}
+header,footer,.heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header{padding-bottom:20px;border-bottom:1px solid #34344a}a{color:#c7b8ff}header strong{letter-spacing:.04em}
+h1{font-size:clamp(28px,6vw,52px);margin:0} section{margin:42px 0 20px}
+#price{font:600 clamp(24px,5vw,42px) ui-monospace,monospace;margin:12px 0 24px}
+#status,#updated,footer{color:#bbb8cf;font-size:.875rem}
+.panel{position:relative;border:1px solid #34344a;border-radius:18px;background:#191b2b;padding:16px}
+canvas{display:block;width:100%;height:clamp(260px,47vh,430px)}
+#empty{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#bbb8cf}#empty[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<header><strong>市场行情</strong><a href="./START.html">历史存档</a></header>
+<section aria-labelledby="pair">
+<div class="heading"><h1 id="pair">BTC/USD</h1><span id="status" role="status">正在连接 Kraken</span></div>
+<p id="price">—</p>
+<div class="panel">
+<canvas id="chart" role="img" aria-label="BTC/USD 五分钟蜡烛图"></canvas>
+<div id="empty">正在加载历史行情</div>
+</div>
+</section>
+<footer><span>5 分钟 K 线 · 数据来自 <a href="https://www.kraken.com/">Kraken</a></span><span id="updated"></span></footer>
+</main>
+<script>
+const chart = document.querySelector('#chart');
+const context = chart.getContext('2d');
+const status = document.querySelector('#status');
+const empty = document.querySelector('#empty');
+const price = document.querySelector('#price');
+const updated = document.querySelector('#updated');
+const money = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
+const clock = new Intl.DateTimeFormat('zh-CN', {hour:'2-digit',minute:'2-digit'});
+const candles = new Map();
+let reconnectDelay = 1000;
+let frame;
+
+function draw() {
+  const width = chart.clientWidth;
+  const height = chart.clientHeight;
+  const ratio = window.devicePixelRatio || 1;
+  chart.width = Math.round(width * ratio);
+  chart.height = Math.round(height * ratio);
+  context.scale(ratio, ratio);
+  const data = [...candles.values()].sort((a,b) => a.time - b.time).slice(-90);
+  if (!data.length) return;
+
+  const left = 6, right = width - 86, top = 12, bottom = height - 27;
+  const highest = Math.max(...data.map(candle => candle.high));
+  const lowest = Math.min(...data.map(candle => candle.low));
+  const padding = Math.max((highest - lowest) * .08, 1);
+  const range = highest - lowest + 2 * padding;
+  const y = value => top + ((highest + padding - value) / range) * (bottom - top);
+  const first = data[0].time;
+  const last = data.at(-1).time;
+  const gap = 5 * 60 * 1000;
+  const x = time => left + ((time - first + gap / 2) / (last - first + gap)) * (right - left);
+  const body = Math.min(12, (right - left) * .65 * gap / (last - first + gap));
+  context.font = '11px system-ui';
+
+  for (let tick = 0; tick <= 4; tick++) {
+    const value = highest + padding - (range * tick / 4);
+    const row = y(value);
+    context.strokeStyle = '#34344a';
+    context.beginPath();
+    context.moveTo(left, row);
+    context.lineTo(right, row);
+    context.stroke();
+    context.fillStyle = '#bbb8cf';
+    context.fillText(money.format(value), right + 5, row + 4);
+  }
+
+  for (const candle of data) {
+    const column = x(candle.time);
+    const color = candle.close >= candle.open ? '#68ddba' : '#ff8bad';
+    context.strokeStyle = color;
+    context.fillStyle = color;
+    context.beginPath();
+    context.moveTo(column, y(candle.high));
+    context.lineTo(column, y(candle.low));
+    context.stroke();
+    context.fillRect(column - body / 2, y(Math.max(candle.open,candle.close)),
+      body, Math.max(1, Math.abs(y(candle.open) - y(candle.close))));
+  }
+  context.fillStyle = '#bbb8cf';
+  context.fillText(clock.format(first), left, height - 5);
+  if (last !== first) {
+    const label = clock.format(last);
+    context.fillText(label, right - context.measureText(label).width, height - 5);
+  }
+}
+
+function render() {
+  cancelAnimationFrame(frame);
+  frame = requestAnimationFrame(draw);
+}
+
+function showCandles(rows) {
+  let received = false;
+  for (const row of rows) {
+    const {open, high, low, close} = row;
+    const time = Date.parse(row.interval_begin);
+    if (row.symbol !== 'BTC/USD' || ![time,open,high,low,close].every(Number.isFinite)) continue;
+    candles.set(time, {time,open,high,low,close});
+    received = true;
+  }
+  if (!received) return false;
+  const times = [...candles.keys()].sort((a,b) => a-b);
+  for (const time of times.slice(0,-90)) candles.delete(time);
+  const latest = candles.get(times.at(-1));
+  price.textContent = money.format(latest.close);
+  updated.textContent = '数据接收时间 ' + new Date().toLocaleTimeString('zh-CN');
+  empty.hidden = true;
+  render();
+  return true;
+}
+
+function connect() {
+  const socket = new WebSocket('wss://ws.kraken.com/v2');
+  let watchdog;
+  function expectData() {
+    clearTimeout(watchdog);
+    watchdog = setTimeout(() => socket.close(), 30000);
+  }
+
+  expectData();
+  socket.addEventListener('open', () => {
+    socket.send(JSON.stringify({method:'subscribe',params:{
+      channel:'ohlc',symbol:['BTC/USD'],interval:5,snapshot:true
+    }}));
+  });
+  socket.addEventListener('message', event => {
+    const message = JSON.parse(event.data);
+    if (message.method === 'subscribe' && message.success === false) {
+      socket.close();
+      return;
+    }
+    if (message.channel === 'ohlc' && showCandles(message.data)) {
+      reconnectDelay = 1000;
+      status.textContent = '实时连接';
+      expectData();
+    } else if (message.channel === 'heartbeat' && status.textContent === '实时连接') {
+      expectData();
+    }
+  });
+  socket.addEventListener('close', () => {
+    clearTimeout(watchdog);
+    status.textContent = '连接中断，正在重连';
+    empty.textContent = '暂时无法获取行情，正在重试';
+    setTimeout(connect, reconnectDelay);
+    reconnectDelay = Math.min(reconnectDelay * 2, 30000);
+  });
+}
+
+new ResizeObserver(render).observe(chart);
+connect();
+</script>
+</body>
+</html>
