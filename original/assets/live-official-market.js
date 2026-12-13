@@ -1,5 +1,5 @@
 import {publicTapeReader} from "./public-solana-tape.js?v=supply1";
-import {officialRows,setOfficialActions,walletActionName} from "./candles.js?v=execution2";
+import {officialRows,setOfficialActions,walletActionName} from "./live-candles.js?v=ohlc1";
 import {walletDetails,actionReceipt} from "./inspection.js";
 const api="https://hertzline-market-feed.vercel.app/api/creator";
 const el=id=>document.getElementById(id);
